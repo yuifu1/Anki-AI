@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="文章やルールを小さなカードに分けて、くり返し覚える暗記ノート。">
+  <title>おぼえるノート — 小さく分けて、何度でも。</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Zen+Old+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="おぼえるノート ホーム">
+        <span class="brand-mark">O</span><span>おぼえる<span class="brand-light">ノート</span></span>
+      </a>
+      <div class="side-label">STUDY SPACE</div>
+      <nav class="main-nav" aria-label="メインメニュー">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>ホーム</button>
+        <button class="nav-item" data-view="notes"><span class="nav-icon">▤</span>ノート一覧 <span class="nav-count" id="noteCount">0</span></button>
+      </nav>
+      <div class="side-label folder-label">MY NOTES <button id="addNotebook" class="tiny-add" aria-label="ノート作成">＋</button></div>
+      <div id="notebookNav" class="notebook-nav"></div>
+      <div class="sidebar-bottom">
+        <div class="local-badge"><span class="green-dot"></span><span>この端末に保存中</span></div>
+        <button class="nav-item" id="settingsButton"><span class="nav-icon">⚙</span>データ管理</button>
+        <div class="side-footer">YOUR QUIET STUDY SPACE<br><span>つづけることが、力になる。</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="crumb"><span>学習スペース</span><span class="crumb-slash">/</span><strong id="breadcrumb">ホーム</strong></div>
+        <div class="top-actions"><span class="today-label" id="todayLabel"></span><button id="quickAdd" class="button button-dark button-small"><span>＋</span> ノートを作る</button></div>
+      </header>
+      <section id="view-home" class="view active-view"></section>
+      <section id="view-notes" class="view"></section>
+      <section id="view-study" class="view"></section>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input id="fileInput" type="file" accept="application/json,.json" hidden>
+  <script src="app.js"></script>
+</body>
+</html>
